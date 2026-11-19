@@ -33,6 +33,57 @@ o End the program
 ENGLISH = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z',
            'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
 
-ALBHED  = ['Y', 'P', 'L', 'T', 'A', 'V', 'K', 'R', 'E', 'Z', 'G', 'K', 'S', 'H', 'U', 'B', 'X', 'N', 'C', 'D', 'I', 'J', 'F', 'Q', 'O', 'W',
-           'y', 'p', 'l', 't', 'a', 'v', 'k', 'r', 'e', 'z', 'g', 'k', 's', 'h', 'u', 'b', 'x', 'n', 'c', 'd', 'i', 'j', 'f', 'q', 'o', 'w']
+ALBHED  = ['Y', 'P', 'L', 'T', 'A', 'V', 'K', 'R', 'E', 'Z', 'G', 'M', 'S', 'H', 'U', 'B', 'X', 'N', 'C', 'D', 'I', 'J', 'F', 'Q', 'O', 'W',
+           'y', 'p', 'l', 't', 'a', 'v', 'k', 'r', 'e', 'z', 'g', 'm', 's', 'h', 'u', 'b', 'x', 'n', 'c', 'd', 'i', 'j', 'f', 'q', 'o', 'w']
 
+encode = "encode"
+decode = "decode"
+z = False
+
+
+def convert(method, base, target):
+    x = False
+    y = False
+
+    def cypher(text):
+
+        result = ""
+        for character in text:
+            if character in base:
+                position = base.index(character)
+                result += target[position]
+            else:
+                result += character
+        return result
+            
+    phrase = str(input(f"Please enter what you would like to {method}.\n"))
+
+    while x == False:
+        try:
+            repetitions = int(input(f"How many times would you like to {method}?\n"))
+            if repetitions <= 0:
+                raise ValueError
+            x = True
+        except ValueError:
+            print("Please enter an integer higher than zero.\n")
+
+    current_phrase = phrase
+
+    for revolution in range(repetitions):
+        current_phrase = cypher(current_phrase)
+
+    print(f"Your original phrase:\n{phrase}\nYour new phrase after {repetitions} {method}s.\n{current_phrase}")
+        
+
+while z == False:
+    print("This program will encode and decode between English and Albhed, doing so as many times in repetition as you choose.")
+
+    decision = int(input("Please chose from the following options:\n1. Encode\n2. Decode\n3. Exit\n"))
+
+    if decision == 1:
+        convert(encode,ENGLISH,ALBHED)
+    elif decision == 2:
+        convert(decode,ALBHED,ENGLISH)
+    elif decision == 3:
+        str(input("Thank you for using this program. Press enter to exit."))
+        z = True
