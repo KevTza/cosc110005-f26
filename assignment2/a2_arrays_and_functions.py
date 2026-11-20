@@ -78,12 +78,17 @@ def convert(method, base, target):
 while z == False:
     print("This program will encode and decode between English and Albhed, doing so as many times in repetition as you choose.")
 
-    decision = int(input("Please chose from the following options:\n1. Encode\n2. Decode\n3. Exit\n"))
+    try:
+        decision = int(input("Please chose from the following options:\n1. Encode\n2. Decode\n3. Exit\n"))
 
-    if decision == 1:
-        convert(encode,ENGLISH,ALBHED)
-    elif decision == 2:
-        convert(decode,ALBHED,ENGLISH)
-    elif decision == 3:
-        str(input("Thank you for using this program. Press enter to exit."))
-        z = True
+        if decision == 1:
+            convert(encode,ENGLISH,ALBHED)
+        elif decision == 2:
+            convert(decode,ALBHED,ENGLISH)
+        elif decision == 3:
+            str(input("Thank you for using this program. Press enter to exit."))
+            z = True
+        else:
+            raise ValueError
+    except ValueError:
+        print("Please enter a valid number from the options provided.")
